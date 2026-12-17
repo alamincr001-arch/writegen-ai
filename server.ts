@@ -1525,4 +1525,10 @@ async function startServer() {
   });
 }
 
-startServer();
+// Vercel imports this Express app as a serverless function.
+// Keep the standalone Vite/Express server for local development only.
+if (!process.env.VERCEL) {
+  startServer();
+}
+
+export default app;
