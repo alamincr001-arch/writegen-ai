@@ -4,7 +4,6 @@ import fs from 'fs';
 import path from 'path';
 import express from 'express';
 import rateLimit from 'express-rate-limit';
-import { createServer as createViteServer } from 'vite';
 import { and, desc, eq, ilike, or, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { db } from './src/db/index.ts';
@@ -1502,6 +1501,10 @@ async function startServer() {
   const isProd = process.env['NODE_ENV'] === 'production';
 
   if (!isProd) {
+    // Load Vite only for the local development server. Importing Vite at
+    // module startup pulls Rolldown native bindings into the Vercel function,
+    // which can fail in the serverless runtime before API routes are registered.
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
