@@ -1,0 +1,33 @@
+appId: com.writegenai.desktop
+productName: WRITEGEN AI
+copyright: Copyright © 2026 WRITEGEN AI
+directories:
+  output: release
+files:
+  - main.cjs
+  - preload.cjs
+  - assets/**/*
+  - package.json
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: assets/icon.png
+  artifactName: WRITEGEN-AI-${target}.${ext}
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: WRITEGEN AI
+  uninstallDisplayName: WRITEGEN AI
+  artifactName: WRITEGEN-AI-Setup.${ext}
+portable:
+  artifactName: WRITEGEN-AI-Portable.${ext}
+publish:
+  provider: generic
+  url: https://updates.writegenai.example.com/windows

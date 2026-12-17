@@ -1,0 +1,21 @@
+{
+  "name": "writegen-ai-desktop",
+  "version": "1.0.0",
+  "description": "WRITEGEN AI — Your All-in-One AI Writing Assistant (Windows Desktop Application)",
+  "main": "main.cjs",
+  "author": "WRITEGEN AI",
+  "license": "Apache-2.0",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win --x64 --config electron-builder.yml",
+    "build:win-nsis": "electron-builder --win nsis --x64 --config electron-builder.yml",
+    "build:win-portable": "electron-builder --win portable --x64 --config electron-builder.yml"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "electron": "^35.1.2",
+    "electron-builder": "^25.1.8"
+  }
+}

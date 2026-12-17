@@ -1,0 +1,6 @@
+{
+  "name": "WRITEGEN AI",
+  "description": "Your All-in-One AI Writing Assistant — Full-stack AI content creation, SEO, rich document editor, and Windows desktop platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
